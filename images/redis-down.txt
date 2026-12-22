@@ -1,0 +1,4 @@
+Redis остановлен
+HTTP 200
+X-Cache: BYPASS
+Записей: 6
