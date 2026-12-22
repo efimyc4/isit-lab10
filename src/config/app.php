@@ -1,0 +1,28 @@
+<?php
+// config/app.php — настройки приложения. Файл возвращает массив.
+
+return [
+    'name'         => 'Учёт посещаемости студентов',   // название системы
+    'debug'        => false,               // true — в ответе 500 показывается текст ошибки (только при разработке!)
+    'token_ttl'    => 7200,               // срок жизни токена входа, секунд (2 часа)
+    'cors_origins' => [],                 // адреса клиентов с ДРУГОГО origin, которым разрешён доступ к API
+                                          // (пример: ['http://localhost:5500']); для клиента с того же адреса не нужно
+
+    // Подключение к PostgreSQL. Значения можно переопределить переменными окружения, например:
+    //   DB_PORT=5433 php -S localhost:8000 -t public
+    // (в рабочей системе пароль хранится не в коде, а в переменных окружения или в файле .env вне репозитория)
+    'cache' => [
+        'enabled' => getenv('CACHE_ENABLED') !== '0',
+        'host' => getenv('REDIS_HOST') ?: '127.0.0.1',
+        'port' => (int) (getenv('REDIS_PORT') ?: 6379),
+        'prefix' => 'attendance10:',
+        'timeout' => 0.5,
+    ],
+    'db' => [
+        'host'     => getenv('DB_HOST') ?: '127.0.0.1',
+        'port'     => (int) (getenv('DB_PORT') ?: 5432),
+        'name'     => getenv('DB_NAME') ?: 'attendance_lab10',
+        'user'     => getenv('DB_USER') ?: 'postgres',
+        'password' => getenv('DB_PASSWORD') ?: 'secret',
+    ],
+];
